@@ -1,0 +1,50 @@
+{
+  "manifest_version": 1,
+  "id": "mossformer2",
+  "version": "26.11.1",
+  "display_name": "MossFormer2 (offline speech enhancement, 48 kHz)",
+  "summary": "Alibaba's MossFormer2 (ClearerVoice) keeps the voice of a video at 48 kHz and takes out noise and much of what is not speech as the background, offline, on the CPU, with no PyTorch, in about a fifth of the time the video plays. A 211 MB model downloads on first use.",
+  "author": "Subtitld",
+  "homepage": "https://github.com/Subtitld/addon-mossformer2",
+  "license": "Apache-2.0 (add-on, MossFormer2 weights, audio.cpp); MIT (ggml, cJSON, libyaml)",
+  "executable": "bin/mossformer2-addon",
+  "protocol": 1,
+  "startup_timeout_sec": 30,
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "tasks": [
+    "audio.separate"
+  ],
+  "compute": "cpu",
+  "models": [
+    {
+      "id": "mossformer2-se-48k",
+      "display_name": "MossFormer2 SE 48 kHz",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "revision": "dac3915042a8ddfbb79f87b108214fda57e4b753",
+      "size_mb": 211,
+      "license": "Apache-2.0",
+      "bundled": false,
+      "default": true
+    }
+  ],
+  "disk_required_mb": 300,
+  "ram_required_mb": 768,
+  "config_schema": {
+    "fields": [
+      {
+        "key": "threads",
+        "type": "int",
+        "label": "CPU threads",
+        "default": 0,
+        "min": 0,
+        "max": 256,
+        "step": 1,
+        "help": "0 picks the performance cores on a CPU that also has efficiency cores, else one thread per core. Fewer leaves the computer more responsive while it separates."
+      }
+    ]
+  }
+}
