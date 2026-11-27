@@ -8,6 +8,6 @@ The package exists so the entry point can run both from source
 (`bin/mossformer2-addon`).
 """
 
-__version__ = '26.11.1'
+__version__ = '26.11.2'
 ADDON_ID = 'mossformer2'
 PROTOCOL_VERSION = 1

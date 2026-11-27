@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "mossformer2",
-  "version": "26.11.1",
+  "version": "26.11.2",
   "display_name": "MossFormer2 (offline speech enhancement, 48 kHz)",
   "summary": "Alibaba's MossFormer2 (ClearerVoice) keeps the voice of a video at 48 kHz and takes out noise and much of what is not speech as the background, offline, on the CPU, with no PyTorch, in about a fifth of the time the video plays. A 211 MB model downloads on first use.",
   "author": "Subtitld",
